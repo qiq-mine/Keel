@@ -30,6 +30,7 @@ export function formatLastReport(r: { at: string, written: number, skipped: numb
   const date = new Date(r.at)
   const formatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Shanghai',
+    year: 'numeric',
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',
@@ -38,7 +39,7 @@ export function formatLastReport(r: { at: string, written: number, skipped: numb
   })
   const parts = formatter.formatToParts(date)
   const find = (type: string) => parts.find(p => p.type === type)?.value ?? ''
-  const formatted = `${find('month')}-${find('day')} ${find('hour')}:${find('minute')}`
+  const formatted = `${find('year')}-${find('month')}-${find('day')} ${find('hour')}:${find('minute')}`
   return `上次周报：${formatted} 写入 ${r.written} 跳过 ${r.skipped} 失败 ${r.failed}`
 }
 

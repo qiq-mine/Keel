@@ -111,7 +111,7 @@ test('formatLastReport formats last report time in Asia/Shanghai or returns null
   assert.equal(formatLastReport(null), null)
   assert.equal(
     formatLastReport({ at: '2026-11-20T02:00:00.000Z', written: 3, skipped: 1, failed: 0 }),
-    '上次周报：11-20 10:00 写入 3 跳过 1 失败 0'
+    '上次周报：2026-11-20 10:00 写入 3 跳过 1 失败 0'
   )
 })
 
@@ -128,9 +128,9 @@ test('header report button states and last report text', () => {
   assert.match(enabledHtml, /<button type="button" title="预览并写入本周周报">立即生成本周周报<\/button>/)
 
   const textHtml = renderToStaticMarkup(createElement(BoardView, props({
-    lastReportText: '上次周报：11-20 10:00 写入 3 跳过 1 失败 0',
+    lastReportText: '上次周报：2026-11-20 10:00 写入 3 跳过 1 失败 0',
   })))
-  assert.match(textHtml, /<span class="keel-last-report">上次周报：11-20 10:00 写入 3 跳过 1 失败 0<\/span>/)
+  assert.match(textHtml, /<span class="keel-last-report">上次周报：2026-11-20 10:00 写入 3 跳过 1 失败 0<\/span>/)
 
   const loadingHtml = renderToStaticMarkup(createElement(BoardView, props({
     reportButton: { disabled: false, title: '预览并写入本周周报' },
